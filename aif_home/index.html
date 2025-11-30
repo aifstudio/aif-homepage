@@ -2,1918 +2,1718 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <title>AIF Studio | AI業務自動化エージェント構築会社</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AIF Studioは、AIとノーコードを組み合わせて、メール・事務・営業・バックオフィスをまるごと自動化するAI業務自動化エージェント構築会社です。" />
-
-  <!-- フォント：Inter + Noto Sans JP -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-
+  <title>AIF STUDIO | AI業務自動化エージェント構築会社</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="AIF STUDIOは、日本の中小企業向けにAI×業務自動化×コンサル×システム構築を一気通貫で提供する“AI業務自動化エージェント構築会社”です。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #f3f4f6;
-      --bg-alt: #e5e7eb;
-      --page-bg: #f9fafb;
-      --card-bg: #ffffff;
-      --border-subtle: #e5e7eb;
-      --accent: #0ea5e9;
-      --accent-soft: rgba(56, 189, 248, 0.08);
-      --accent-strong: #0284c7;
-      --accent-gold: #f59e0b;
-      --text: #111827;
-      --muted: #6b7280;
-      --danger: #dc2626;
-      --radius-xl: 18px;
-      --shadow-soft: 0 14px 30px rgba(15, 23, 42, 0.08);
+      --bg-page: radial-gradient(circle at 0 0, #e3f2ff 0, #f7f9fc 36%, #eef2f9 100%);
+      --color-main: #020617;
+      --color-sub: #334155;
+      --color-muted: #64748b;
+      --color-border: #e2e8f0;
+      --color-border-soft: #dbeafe;
+      --color-surface: #ffffff;
+      --color-surface-soft: #f8fafc;
+      --color-blue: #0ea5e9;
+      --color-blue-soft: #e0f2fe;
+      --color-green: #22c55e;
+      --color-amber: #f97316;
+      --color-red-soft: #fee2e2;
+      --max-width: 1120px;
+      --radius-sm: 10px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.06);
+      --shadow-medium: 0 22px 60px rgba(15, 23, 42, 0.11);
+      --transition-fast: 0.16s ease;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Inter", "Noto Sans JP", sans-serif;
-      font-size: 16px;
-      background: var(--page-bg);
-      color: var(--text);
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--color-main);
+      font-family: "Noto Sans JP", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
 
     .page {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 10% -20%, rgba(56, 189, 248, 0.16), transparent 55%),
-        radial-gradient(circle at 90% 120%, rgba(59, 130, 246, 0.18), transparent 55%),
-        linear-gradient(to bottom, #f9fafb 0%, #f3f4f6 40%, #eef2ff 100%);
+      display: flex;
+      flex-direction: column;
     }
 
-    .max-w {
-      max-width: 1120px;
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(249, 250, 251, 0.9);
-      border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+    section { padding: 64px 0; }
+
+    h2.section-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      letter-spacing: 0.02em;
     }
 
+    .section-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 4px;
+    }
+
+    .section-highlight {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--color-main);
+    }
+
+    .section-lead {
+      font-size: 13px;
+      color: var(--color-sub);
+      margin-bottom: 20px;
+      max-width: 640px;
+    }
+
+    /* ========== NAV ========== */
     .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid transparent;
+      background: linear-gradient(
+        to bottom,
+        rgba(247, 249, 252, 0.96),
+        rgba(247, 249, 252, 0.88),
+        rgba(247, 249, 252, 0.0)
+      );
+      transition: background var(--transition-fast), border-bottom var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .nav-scrolled {
+      background: rgba(247, 249, 252, 0.98);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-inner {
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 0;
+      gap: 20px;
     }
 
-    .logo {
+    .nav-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .logo-img {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      object-fit: contain;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon img {
+      width: 22px;
+      height: 22px;
       display: block;
-      background: #e5e7eb;
     }
 
-    .logo-text-main {
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      font-size: 0.9rem;
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #0f172a;
+      font-weight: 600;
+      color: var(--color-main);
     }
 
-    .logo-text-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .brand-sub {
+      font-size: 11px;
+      color: var(--color-muted);
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.9rem;
-      color: var(--muted);
+      gap: 18px;
+      font-size: 13px;
+      color: var(--color-muted);
     }
 
-    .nav-links a {
-      padding: 4px 0;
+    .nav-link {
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      border-color: rgba(148, 163, 184, 0.7);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--color-main);
+    }
+
+    .nav-link-cta {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #f9fafb;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 16px 40px rgba(14, 165, 233, 0.45);
+    }
+
+    .nav-link-cta:hover {
+      box-shadow: 0 22px 60px rgba(14, 165, 233, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      font-size: 11px;
+      padding: 4px 10px 5px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      background: rgba(248, 250, 252, 0.96);
+      color: var(--color-muted);
+      white-space: nowrap; /* ここで縦長崩れを防止 */
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: #ffffff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle-line {
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: #0f172a;
       position: relative;
     }
 
-    .nav-links a::after {
+    .nav-toggle-line::before,
+    .nav-toggle-line::after {
       content: "";
       position: absolute;
       left: 0;
-      bottom: -4px;
-      width: 0;
+      width: 16px;
       height: 2px;
       border-radius: 999px;
-      background: linear-gradient(to right, var(--accent), var(--accent-strong));
-      transition: width 0.18s ease-out;
+      background: #0f172a;
     }
 
-    .nav-links a:hover::after {
-      width: 100%;
+    .nav-toggle-line::before { top: -5px; }
+    .nav-toggle-line::after  { top:  5px; }
+
+    .nav-menu-mobile {
+      display: none;
+      border-top: 1px solid rgba(226, 232, 240, 0.9);
+      background: rgba(248, 250, 252, 0.98);
+      backdrop-filter: blur(14px);
     }
 
-    .nav-cta {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(14, 165, 233, 0.35);
-      background: #f0f9ff;
-      font-size: 0.9rem;
-      color: #0f172a;
+    .nav-menu-mobile-inner {
+      padding: 10px 20px 14px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
-      cursor: pointer;
-      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out, background 0.15s;
-      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.12);
+      font-size: 13px;
+      color: var(--color-sub);
     }
 
-    .nav-cta:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent-strong);
-      background: #e0f2fe;
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
+    .nav-menu-mobile a {
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
     }
 
-    .nav-badge {
-      font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: white;
-      border: 1px solid rgba(148, 163, 184, 0.35);
+    .nav-menu-mobile a:hover {
+      background: rgba(226, 232, 240, 0.9);
     }
 
-    main {
-      padding-bottom: 70px;
-    }
+    /* ========== HERO ========== */
+    .hero-wrapper { padding-top: 88px; }
 
-    section {
-      padding: 56px 0;
-    }
-
-    /* Hero */
     .hero {
-      padding: 60px 0 28px;
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
-      gap: 40px;
-      align-items: center;
+      padding: 72px 0 56px;
     }
 
-    .badge {
+    .hero-inner {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 5px 12px 5px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(209, 213, 219, 0.9);
-      background: #f9fafb;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .badge-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 10%, #0ea5e9, #3b82f6);
-    }
-
-    .badge-kv {
-      font-size: 0.76rem;
+      gap: 8px;
+      padding: 4px 12px 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+      font-size: 11px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: #0369a1;
+      margin-bottom: 14px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.65);
+    }
+
+    .hero-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--color-green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.5);
     }
 
     .hero-title {
-      font-size: clamp(2.3rem, 3.2vw, 3rem);
-      line-height: 1.2;
-      letter-spacing: 0.04em;
-      margin-bottom: 16px;
-      color: #0f172a;
+      margin: 0 0 12px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--color-main);
+      font-size: clamp(30px, 4vw, 38px);
+      line-height: 1.35;
     }
 
-    .hero-title span.gradient {
-      background: linear-gradient(120deg, #0f172a, #0284c7, #22c55e);
+    .hero-title strong {
+      font-weight: 650;
+      background-image: linear-gradient(120deg, #0ea5e9, #22c55e);
       -webkit-background-clip: text;
+      background-clip: text;
       color: transparent;
     }
 
-    .hero-sub-typing {
-      font-family: "Inter", "Noto Sans JP", sans-serif;
-      font-size: 0.96rem;
-      color: #0369a1;
-      margin-bottom: 8px;
-      min-height: 1.5em;
-      white-space: nowrap;
-      overflow: hidden;
-      border-right: 1px solid rgba(148, 163, 184, 0.9);
-      animation: caret 1s steps(2, end) infinite;
-    }
-
-    @keyframes caret {
-      0%, 48% { border-color: rgba(148, 163, 184, 0.9); }
-      48.01%, 100% { border-color: transparent; }
-    }
-
     .hero-sub {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 540px;
+      font-size: 14px;
+      color: var(--color-sub);
+      margin-bottom: 18px;
+    }
+
+    .hero-grid-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
       margin-bottom: 22px;
+      max-width: 620px;
     }
 
-    .hero-sub strong {
-      color: #0f172a;
+    .hero-badge {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      color: var(--color-muted);
     }
 
-    .hero-cta-row {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      justify-content: center;
       align-items: center;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .btn-primary {
-      padding: 11px 24px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
+      padding: 10px 22px;
       border: none;
-      background: linear-gradient(to right, #0ea5e9, #0284c7);
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
       color: #f9fafb;
-      font-size: 0.92rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.3);
-      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, filter 0.16s;
+      cursor: pointer;
+      box-shadow: 0 20px 50px rgba(14, 165, 233, 0.8);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      filter: brightness(1.03);
-      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.38);
+      box-shadow: 0 26px 70px rgba(14, 165, 233, 0.95);
     }
 
     .btn-secondary {
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      background: white;
-      color: var(--muted);
-      font-size: 0.92rem;
+      border-radius: var(--radius-pill);
+      padding: 9px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(248, 250, 252, 0.98);
+      color: var(--color-sub);
+      font-size: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
-      transition: border-color 0.16s, color 0.16s, background 0.16s, box-shadow 0.16s;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-secondary:hover {
-      border-color: rgba(55, 65, 81, 0.8);
-      color: #111827;
-      background: #f9fafb;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    .hero-notes {
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .hero-notes span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #e5e7eb;
       background: #ffffff;
+      border-color: rgba(148, 163, 184, 1);
+      color: var(--color-main);
     }
 
-    .hero-notes span i {
-      font-size: 0.78rem;
-      color: #22c55e;
+    .hero-note {
+      font-size: 11px;
+      color: var(--color-muted);
+      max-width: 480px;
+      margin: 0 auto;
     }
 
-    .hero-right {
-      position: relative;
-      min-height: 260px;
+    /* HERO BOARD */
+    .hero-board {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+      align-items: stretch;
     }
 
-    .floating-card {
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      border: 1px solid #e5e7eb;
-      background: #ffffff;
+    .board-card {
+      border-radius: var(--radius-xl);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-soft);
       box-shadow: var(--shadow-soft);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow: hidden;
+      padding: 16px 18px 14px;
+      font-size: 12px;
+      color: var(--color-sub);
     }
 
-    .fc-header {
+    .board-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
-      z-index: 1;
+      margin-bottom: 10px;
+      gap: 12px;
     }
 
-    .fc-title {
-      font-size: 0.88rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #0f172a;
-    }
-
-    .fc-badge {
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #ecfdf5;
-      border: 1px solid #bbf7d0;
-      color: #166534;
-    }
-
-    .fc-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      z-index: 1;
-    }
-
-    .fc-block {
-      border-radius: 12px;
-      padding: 9px 10px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-    }
-
-    .fc-block small {
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .metric {
-      font-size: 1.02rem;
+    .board-title-main {
+      font-size: 13px;
       font-weight: 600;
-      color: var(--accent-strong);
-      display: flex;
-      align-items: baseline;
-      gap: 3px;
+      margin-bottom: 4px;
+      color: var(--color-main);
     }
 
-    .metric span {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 400;
+    .board-caption {
+      font-size: 11px;
+      color: var(--color-muted);
     }
 
-    .fc-status {
-      display: flex;
+    .board-tag {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .fc-status span {
-      font-size: 0.76rem;
       padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      background: rgba(248, 250, 252, 0.98);
+      font-size: 10px;
+      color: var(--color-muted);
+      white-space: nowrap;
+    }
+
+    .board-tag-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
-      background: #eef2ff;
-      border: 1px solid rgba(129, 140, 248, 0.5);
-      color: #3730a3;
+      background: var(--color-green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.4);
     }
 
-    .fc-log {
-      margin-top: 6px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      max-height: 92px;
-      overflow-y: auto;
-      z-index: 1;
-    }
-
-    .fc-log-line {
+    /* 概念図：1段の流れ */
+    .flow-schema {
+      border-radius: 18px;
+      background: radial-gradient(circle at 0 0, #e0f2fe, #f8fafc 40%, #edf2ff 100%);
+      border: 1px solid var(--color-border-soft);
+      padding: 14px 16px;
       display: flex;
-      gap: 6px;
-      margin-bottom: 3px;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .fc-log-time {
-      font-size: 0.8rem;
-      color: #9ca3af;
-      width: 42px;
+    .schema-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .schema-label {
+      font-size: 10px;
+      color: var(--color-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .schema-node {
+      padding: 9px 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      background: #ffffff;
+      font-size: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .schema-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #ffffff;
       flex-shrink: 0;
     }
 
-    .fc-log-text {
-      flex: 1;
+    .schema-icon.app   { background: #0ea5e9; }
+    .schema-icon.ai    { background: #22c55e; }
+    .schema-icon.auto  { background: #3b82f6; }
+    .schema-icon.human { background: #94a3b8; }
+
+    .schema-text-main  { font-size: 12px; color: var(--color-sub); }
+    .schema-text-sub   { font-size: 11px; color: var(--color-muted); }
+
+    .schema-arrow {
+      width: 34px;
+      align-self: center;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4);
     }
 
-    /* Section titles */
-    .section-header {
-      margin-bottom: 22px;
+    .schema-arrow::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: -4px;
+      width: 8px;
+      height: 8px;
+      border-left: 2px solid #22c55e;
+      border-bottom: 2px solid #22c55e;
+      transform: rotate(-45deg);
+    }
+
+    /* KPIカード */
+    .board-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-card {
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 8px 9px;
+      font-size: 11px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: #9ca3af;
+      margin-bottom: 3px;
+    }
+
+    .kpi-value-row {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 1px;
     }
 
-    .section-eyebrow {
-      font-size: 0.82rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+    .kpi-value {
+      font-size: 16px;
+      font-weight: 650;
       color: #0f172a;
     }
 
-    .section-desc {
-      font-size: 0.96rem;
-      color: var(--muted);
-      max-width: 640px;
-    }
-
-    /* Problem → solution */
-    .problem-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
-      gap: 20px;
-    }
-
-    .card {
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      background: var(--card-bg);
-      padding: 18px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .card-header {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .card-chip {
-      font-size: 0.86rem;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.6);
-      color: var(--muted);
-      background: #f9fafb;
-    }
-
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-    }
-
-    .problem-list,
-    .solution-list {
-      list-style: none;
-      margin-top: 6px;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    .problem-list li,
-    .solution-list li {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 7px;
-    }
-
-    .problem-list li span.icon {
-      margin-top: 1px;
-      font-size: 0.9rem;
-      color: var(--danger);
-    }
-
-    .solution-list li span.icon {
-      margin-top: 1px;
-      font-size: 0.9rem;
-      color: #16a34a;
-    }
-
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .service-card {
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      padding: 16px 14px 14px;
-      background: var(--card-bg);
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .service-tag {
-      font-size: 0.84rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      color: var(--muted);
-      margin-bottom: 5px;
+    .kpi-trend {
+      font-size: 11px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #f9fafb;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
     }
 
-    .service-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: #0f172a;
+    .kpi-trend span:first-child { font-size: 12px; }
+
+    .kpi-caption {
+      font-size: 9px;
+      color: #6b7280;
     }
 
-    .service-desc {
-      font-size: 0.93rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .service-list {
-      list-style: none;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .service-list li {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .service-list li span.icon {
-      font-size: 0.8rem;
-      color: var(--accent-strong);
-      margin-top: 2px;
-    }
-
-    .service-meta {
+    .board-footnote {
+      margin-top: 8px;
+      font-size: 10px;
+      color: var(--color-muted);
       display: flex;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ========== VISION ========== */
+    .vision { padding-top: 56px; }
+
+    .vision-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .vision-box {
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-soft);
+      padding: 16px 16px 14px;
+      font-size: 13px;
+      color: var(--color-sub);
+    }
+
+    .vision-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--color-main);
+    }
+
+    .vision-list {
+      padding-left: 18px;
+      margin: 6px 0 0;
+    }
+
+    .vision-list li {
+      margin-bottom: 4px;
+    }
+
+    /* ========== LAYERS ========== */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 24px;
       align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
     }
 
-    .service-meta strong {
-      font-size: 0.94rem;
-      color: #111827;
-    }
-
-    .pill-soft {
-      padding: 4px 9px;
+    .layer-circle {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
       border-radius: 999px;
-      background: #f9fafb;
-      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 30% 0, #e0f2fe, #f9fafb 55%, #e5e7eb 100%);
+      border: 1px solid rgba(209, 213, 219, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: var(--shadow-soft);
     }
 
-    /* Capabilities (業務カタログ) */
-    .catalog-grid {
+    .layer-ring {
+      position: absolute;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .layer-ring.r1 { width: 78%; height: 78%; }
+    .layer-ring.r2 { width: 56%; height: 56%; }
+    .layer-ring.r3 { width: 34%; height: 34%; }
+
+    .layer-center {
+      position: relative;
+      text-align: center;
+      font-size: 11px;
+      color: var(--color-muted);
+    }
+
+    .layer-center-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--color-main);
+    }
+
+    .layer-label {
+      position: absolute;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.5);
+      white-space: nowrap;
+    }
+
+    .layer-label-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--color-green);
+    }
+
+    .layer-label.goal   { top: 18%;  right: 4%; }
+    .layer-label.project{ bottom: 18%; left: 0; }
+    .layer-label.task   { bottom: 14%; right: 6%; }
+
+    .layers-text-card {
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-soft);
+      padding: 16px 16px 14px;
+      font-size: 13px;
+      color: var(--color-sub);
+    }
+
+    .layers-list {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .layers-list li { margin-bottom: 4px; }
+
+    /* ========== AUTOMATION ========== */
+    .automation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .automation-card {
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 10px 11px;
+      font-size: 12px;
+      color: var(--color-sub);
+    }
+
+    .automation-title {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--color-main);
+    }
+
+    .automation-list {
+      padding-left: 16px;
+      margin: 4px 0 0;
+    }
+
+    .automation-list li { margin-bottom: 3px; }
+
+    .automation-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+      font-size: 10px;
+      color: var(--color-muted);
+    }
+
+    .automation-tag {
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+    }
+
+    /* ========== FLOWS ========== */
+    .flows-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flow-card {
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-soft);
+      padding: 12px 12px 11px;
+      font-size: 12px;
+      color: var(--color-sub);
+    }
+
+    .flow-label {
+      font-size: 11px;
+      margin-bottom: 6px;
+      color: var(--color-muted);
+    }
+
+    .flow-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-main);
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .flow-pill {
+      padding: 3px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-soft);
+      font-size: 11px;
+    }
+
+    .flow-arrow {
+      font-size: 11px;
+      color: var(--color-muted);
+    }
+
+    .flow-foot {
+      margin-top: 4px;
+      font-size: 10px;
+      color: var(--color-muted);
+    }
+
+    /* ========== IMPLEMENTATION ========== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 12px 12px 11px;
+      font-size: 12px;
+      color: var(--color-sub);
+    }
+
+    .step-number {
+      font-size: 11px;
+      color: var(--color-muted);
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--color-main);
+    }
+
+    /* ========== PRICING ========== */
+    .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .catalog-card {
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      background: var(--card-bg);
-      padding: 14px 14px 12px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .catalog-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: #0f172a;
-    }
-
-    .catalog-sub {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .catalog-list {
-      list-style: none;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .catalog-list li {
-      margin-bottom: 4px;
-      position: relative;
-      padding-left: 16px;
-    }
-
-    .catalog-list li::before {
-      content: "・";
-      position: absolute;
-      left: 4px;
-      top: 0;
-      color: var(--accent-strong);
-    }
-
-    /* System flow (全体業務フロー) */
-    .sysflow-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
-      gap: 20px;
-    }
-
-    .sysflow-steps {
-      list-style: none;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    .sysflow-step {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-      align-items: flex-start;
-    }
-
-    .sysflow-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.86rem;
-      color: #1d4ed8;
-      flex-shrink: 0;
-    }
-
-    .sysflow-label {
-      font-size: 0.95rem;
-      color: #0f172a;
-      font-weight: 500;
-    }
-
-    .sysflow-note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .sysflow-map {
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      background: var(--card-bg);
-      padding: 14px 14px 10px;
-      box-shadow: var(--shadow-soft);
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .sysflow-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .sysflow-chip {
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-      font-size: 0.82rem;
-      color: #111827;
-    }
-
-    .sysflow-arrow {
-      font-size: 0.8rem;
-      color: #9ca3af;
-    }
-
-    /* Accordion */
-    .accordion {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .accordion-item {
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      background: var(--card-bg);
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .accordion-header {
-      width: 100%;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f9fafb;
-      color: var(--text);
-      font-size: 0.94rem;
-      border: none;
-      cursor: pointer;
-    }
-
-    .accordion-header span:first-child {
-      text-align: left;
-    }
-
-    .accordion-icon {
-      font-size: 1.1rem;
-      color: var(--muted);
-      transition: transform 0.2s ease-out;
-    }
-
-    .accordion-item.open .accordion-icon {
-      transform: rotate(45deg);
-    }
-
-    .accordion-content {
-      max-height: 0;
-      overflow: hidden;
-      padding: 0 14px;
-      transition: max-height 0.25s ease-out, padding-top 0.25s ease-out, padding-bottom 0.25s ease-out;
-    }
-
-    .accordion-item.open .accordion-content {
-      padding-top: 6px;
-      padding-bottom: 10px;
-    }
-
-    .accordion-content ul {
-      list-style: none;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .accordion-content li {
-      position: relative;
-      padding-left: 14px;
-      margin-bottom: 4px;
-    }
-
-    .accordion-content li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-size: 0.8rem;
-      color: var(--accent-strong);
-    }
-
-    /* Implementation flow (導入フロー) */
-    .flow-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr);
-      gap: 20px;
-    }
-
-    .flow-steps {
-      list-style: none;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    .flow-step {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .flow-step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: #ecfdf5;
-      border: 1px solid #bbf7d0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      color: #15803d;
-      flex-shrink: 0;
-    }
-
-    .flow-step-title {
-      font-size: 0.96rem;
-      color: #0f172a;
-      font-weight: 500;
-    }
-
-    .flow-note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .flow-metrics {
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      padding: 16px 14px 14px;
-      background: var(--card-bg);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      align-items: center;
-      text-align: center;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .metric-block small {
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .metric-block strong {
-      font-size: 1.08rem;
-      color: #0f172a;
-    }
-
-    .metric-block span {
-      font-size: 0.9rem;
-      color: #0369a1;
-      margin-left: 3px;
-    }
-
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
-      gap: 18px;
-    }
-
     .pricing-card {
       border-radius: var(--radius-xl);
-      border: 1px solid rgba(248, 250, 252, 0.3);
-      padding: 16px 16px 14px;
-      background: linear-gradient(to bottom right, #fef9c3, #fefce8);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
       box-shadow: var(--shadow-soft);
+      padding: 16px 16px 14px;
+      font-size: 12px;
+      color: var(--color-sub);
+      position: relative;
     }
 
-    .pricing-title {
-      font-size: 1rem;
+    .pricing-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      color: var(--color-muted);
+    }
+
+    .pricing-name {
+      font-size: 14px;
       font-weight: 600;
       margin-bottom: 4px;
-      color: #78350f;
+      color: var(--color-main);
     }
 
     .pricing-price {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #92400e;
-      margin-bottom: 3px;
-    }
-
-    .pricing-price span {
-      font-size: 0.96rem;
-      color: #92400e;
-      font-weight: 500;
-    }
-
-    .pricing-note {
-      font-size: 0.94rem;
-      color: #854d0e;
-      margin-bottom: 7px;
-    }
-
-    .pricing-list {
-      font-size: 0.92rem;
-      color: #92400e;
-      list-style: none;
-    }
-
-    .pricing-list li {
-      display: flex;
-      gap: 5px;
+      font-size: 18px;
+      font-weight: 600;
       margin-bottom: 4px;
     }
 
-    .pricing-list li span.icon {
-      font-size: 0.9rem;
-      color: #f97316;
-      margin-top: 2px;
+    .pricing-note {
+      font-size: 11px;
+      color: var(--color-muted);
+      margin-bottom: 8px;
     }
 
-    .pricing-side-note {
-      font-size: 0.94rem;
-      color: var(--muted);
+    .pricing-list {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      font-size: 11px;
     }
 
-    .chip-inline {
-      display: inline-flex;
+    /* ========== FAQ ========== */
+    .faq-list {
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .faq-item { border-bottom: 1px solid var(--color-border); }
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-question {
+      padding: 10px 14px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      font-size: 0.9rem;
-      margin-top: 6px;
+      cursor: pointer;
     }
 
-    /* Contact */
+    .faq-q-label {
+      font-weight: 500;
+      color: var(--color-main);
+    }
+
+    .faq-toggle {
+      font-size: 16px;
+      color: var(--color-muted);
+    }
+
+    .faq-answer {
+      padding: 0 14px 10px;
+      font-size: 12px;
+      color: var(--color-sub);
+      display: none;
+    }
+
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+    /* ========== CONTACT ========== */
     .contact-card {
       border-radius: var(--radius-xl);
-      border: 1px solid var(--border-subtle);
-      padding: 16px 16px 14px;
-      background: var(--card-bg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
       box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 18px 18px 16px;
+      font-size: 13px;
+      color: var(--color-sub);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 20px;
       align-items: center;
     }
 
-    .contact-main {
-      max-width: 450px;
-    }
-
-    .contact-main p {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .mailto-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: #0ea5e9;
-      border: 1px solid #0284c7;
-      font-size: 0.94rem;
-      color: #f9fafb;
+    .contact-note {
+      font-size: 12px;
+      color: var(--color-muted);
       margin-top: 8px;
-      transition: background 0.16s, transform 0.16s, box-shadow 0.16s;
     }
 
-    .mailto-link:hover {
-      background: #0284c7;
-      transform: translateY(-1px);
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35);
+    .contact-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
     }
 
-    footer {
-      border-top: 1px solid rgba(209, 213, 219, 0.9);
-      background: #f9fafb;
-      padding: 12px 0 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .field-label { color: var(--color-muted); }
+
+    .field-input {
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-soft);
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 1px #0ea5e9;
+      background: #ffffff;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      border-top: 1px solid rgba(226, 232, 240, 0.9);
+      background: rgba(248, 250, 252, 0.98);
+      margin-top: 40px;
     }
 
     .footer-inner {
+      padding: 16px 20px 18px;
+      font-size: 11px;
+      color: var(--color-muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .footer-tagline {
-      font-size: 0.9rem;
-      color: #111827;
+    .footer-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .footer-tagline span {
-      color: #ea580c;
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 960px) {
+      .hero-board { grid-template-columns: minmax(0, 1fr); }
+      .vision-layout { grid-template-columns: minmax(0, 1fr); }
+      .layers-layout { grid-template-columns: minmax(0, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-card { grid-template-columns: minmax(0, 1fr); }
     }
 
-    /* Scroll reveal（淡め） */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    @media (max-width: 840px) {
+      .automation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flows-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; }
+      section { padding: 48px 0; }
+      .hero { padding-top: 56px; }
+      .hero-title { font-size: clamp(24px, 7vw, 30px); }
+      .hero-board { margin-top: 32px; }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: minmax(0, 1fr);
+      .flow-schema {
+        flex-direction: column;
+        align-items: stretch;
       }
 
-      .hero-right {
-        order: -1;
+      .schema-arrow {
+        width: 2px;
+        height: 18px;
+        margin: 2px auto;
+        background: linear-gradient(180deg, #0ea5e9, #22c55e);
       }
 
-      .problem-grid,
-      .flow-grid,
-      .pricing-grid,
-      .sysflow-grid {
-        grid-template-columns: minmax(0, 1fr);
+      .schema-arrow::after {
+        right: -3px;
+        top: auto;
+        bottom: -4px;
+        width: 7px;
+        height: 7px;
+        border-left: 0;
+        border-bottom: 0;
+        border-right: 2px solid #22c55e;
+        border-top: 2px solid #22c55e;
+        transform: rotate(45deg);
       }
 
-      .services-grid,
-      .catalog-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .flow-metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      header {
-        position: static;
-        background: #f9fafb;
-      }
-
-      .nav {
-        padding: 8px 0 6px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        padding-top: 28px;
-      }
-
-      .services-grid,
-      .catalog-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .flow-metrics {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .automation-grid { grid-template-columns: minmax(0, 1fr); }
+      .flows-grid { grid-template-columns: minmax(0, 1fr); }
+      .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+      .steps-grid { grid-template-columns: minmax(0, 1fr); }
+      .brand-sub { white-space: normal; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="max-w nav">
-        <div class="logo">
-          <!-- 自分のロゴ画像のパスに変更してOK -->
-          <img src="aif-logo.png" alt="AIF Studio Logo" class="logo-img" />
-          <div>
-            <div class="logo-text-main">AIF STUDIO</div>
-            <div class="logo-text-sub">AI業務自動化エージェント構築会社</div>
+<div class="page">
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#hero" class="brand">
+          <div class="brand-icon">
+            <img src="aif-logo.png" alt="AIF STUDIO ロゴ" />
           </div>
-        </div>
-        <nav class="nav-links">
-          <a href="#services">サービス</a>
-          <a href="#catalog">対応業務</a>
-          <a href="#sysflow">業務フロー</a>
-          <a href="#flow">導入プロセス</a>
-          <a href="#pricing">料金</a>
-          <a href="#contact">お問い合わせ</a>
-          <button class="nav-cta" onclick="scrollToSection('contact')">
-            <span>AI導入の相談をする</span>
-            <span class="nav-badge">初回ヒアリング無料</span>
-          </button>
-        </nav>
+          <div class="brand-text">
+            <span class="brand-title">AIF STUDIO</span>
+            <span class="brand-sub">AI Automation &amp; Future Studio</span>
+          </div>
+        </a>
       </div>
-    </header>
+      <nav class="nav-links">
+        <a href="#vision" class="nav-link">ビジョン</a>
+        <a href="#layers" class="nav-link">レイヤー構造</a>
+        <a href="#automation" class="nav-link">自動化できる業務</a>
+        <a href="#flows" class="nav-link">フロー例</a>
+        <a href="#implementation" class="nav-link">導入フロー</a>
+        <a href="#pricing" class="nav-link">料金・PoC</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#contact" class="nav-link nav-link-cta">無料ヒアリング</a>
+      </nav>
+      <div class="nav-right">
+        <div class="nav-pill">日本から、未来を照らす。</div>
+        <button class="nav-toggle" id="nav-toggle">
+          <div class="nav-toggle-line"></div>
+        </button>
+      </div>
+    </div>
+    <div class="nav-menu-mobile" id="nav-mobile">
+      <div class="nav-menu-mobile-inner">
+        <a href="#hero">トップ</a>
+        <a href="#vision">ビジョン</a>
+        <a href="#layers">レイヤー構造</a>
+        <a href="#automation">自動化できる業務</a>
+        <a href="#flows">フロー例</a>
+        <a href="#implementation">導入フロー</a>
+        <a href="#pricing">料金・PoC</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">無料ヒアリング</a>
+      </div>
+    </div>
+  </header>
 
-    <main>
-      <div class="max-w">
-        <!-- Hero -->
-        <section class="hero">
-          <div>
-            <div class="badge">
-              <div class="badge-dot"></div>
+  <main class="hero-wrapper">
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <span>AI業務自動化エージェント構築会社</span>
+          </div>
+          <h1 class="hero-title">
+            御社の<strong>「やりたい仕事」だけ</strong>を残す。<br />
+            それ以外は、AIワーカーが静かに引き受けます。
+          </h1>
+          <p class="hero-sub">
+            問い合わせ対応・請求処理・PDF転記・営業フォロー・日報・議事録…。  
+            AIF STUDIO は、こうした定型業務を AI と自動化で肩代わりする
+            <strong>「外部AIチーム」</strong>です。
+          </p>
+          <div class="hero-grid-badges">
+            <span class="hero-badge">AI × 自動化 × コンサル × システム構築</span>
+            <span class="hero-badge">1〜2週間で「動くAIワーカー」</span>
+            <span class="hero-badge">小さく始めて横展開できるアーキテクチャ</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              無料ヒアリングを予約
+              <span>→</span>
+            </button>
+            <button class="btn-secondary" onclick="document.getElementById('flows').scrollIntoView({behavior:'smooth'})">
+              実際のフローを見る
+            </button>
+          </div>
+          <p class="hero-note">
+            まずは「今の業務の愚痴」からで大丈夫です。どこから手を付けるべきか分からない状態から、一緒に棚卸ししていきます。
+          </p>
+        </div>
+
+        <!-- HERO BOARD -->
+        <div class="hero-board">
+          <!-- 左：概念図 -->
+          <div class="board-card">
+            <div class="board-header">
               <div>
-                <div class="badge-kv">Japan · AI Automation Studio</div>
-                <div style="font-size: 0.86rem; color: var(--muted);">
-                  メール・事務・営業を、“一人分のAIワーカー” に。
-                </div>
+                <div class="board-title-main">AI業務フローの全体像（イメージ）</div>
+                <div class="board-caption">「何が」「どこを通って」「どこに返ってくるか」を一枚で把握</div>
+              </div>
+              <div class="board-tag">
+                <span class="board-tag-dot"></span>
+                <span>LIVE POC</span>
               </div>
             </div>
-
-            <h1 class="hero-title">
-              日本から、<span class="gradient">未来を照らす</span><br />
-              AI業務自動化エージェント
-            </h1>
-
-            <div class="hero-sub-typing" id="typing"></div>
-
-            <p class="hero-sub">
-              AIF Studioは、既存の業務を“分析 → 分解 → 自動化”し、<br />
-              <strong>メール・事務・営業・バックオフィスをAIワーカーに置き換える</strong>
-              専門チームです。<br />
-              モデル開発ではなく、<strong>今すぐ現場で動くAIシステム</strong>を一緒に作ります。
-            </p>
-
-            <div class="hero-cta-row">
-              <button class="btn-primary" onclick="scrollToSection('contact')">
-                無料ヒアリングを予約
-                <span>→</span>
-              </button>
-              <button class="btn-secondary" onclick="scrollToSection('services')">
-                できることを詳しく見る
-              </button>
-            </div>
-
-            <div class="hero-notes">
-              <span><i>●</i> 1人事業・少人数チームでも対応可</span>
-              <span><i>●</i> AIモデル開発不要 / 既存LLM活用</span>
-              <span><i>●</i> PoCから小さく始めて拡張可能</span>
-            </div>
-          </div>
-
-          <div class="hero-right">
-            <div class="floating-card reveal">
-              <div class="fc-header">
-                <div class="fc-title">AIF Autonomous Worker</div>
-                <div class="fc-badge">稼働イメージ · 24/7</div>
-              </div>
-
-              <div class="fc-grid">
-                <div class="fc-block">
-                  <small>今日だけで削減した時間（イメージ）</small>
-                  <div class="metric">
-                    <span id="metric-hours">0</span>時間
-                    <span>（人手換算）</span>
-                  </div>
-                  <div class="fc-status">
-                    <span>メール返信</span>
-                    <span>事務処理</span>
-                  </div>
-                </div>
-                <div class="fc-block">
-                  <small>推定コスト削減額（イメージ）</small>
-                  <div class="metric">
-                    ¥<span id="metric-cost">0</span>
-                    <span>/ 月</span>
-                  </div>
-                  <div class="fc-status" style="margin-top: 4px;">
-                    <span>人件費</span>
-                    <span>教育コスト</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="fc-log">
-                <div class="fc-log-line">
-                  <div class="fc-log-time">09:12</div>
-                  <div class="fc-log-text">新規見積依頼メールを自動分類 → 営業担当へSlack通知</div>
-                </div>
-                <div class="fc-log-line">
-                  <div class="fc-log-time">10:03</div>
-                  <div class="fc-log-text">請求書PDFから金額・期日を抽出 → スプレッドシート更新</div>
-                </div>
-                <div class="fc-log-line">
-                  <div class="fc-log-time">13:47</div>
-                  <div class="fc-log-text">未返信リードへフォローアップメール案を生成・送信</div>
-                </div>
-                <div class="fc-log-line">
-                  <div class="fc-log-time">16:21</div>
-                  <div class="fc-log-text">社内ナレッジから回答を検索 → 問い合わせ対応を自動提案</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Problem / Solution -->
-        <section id="problem" class="reveal">
-          <div class="section-header">
-            <div class="section-eyebrow">Problem → Solution</div>
-            <div class="section-title">AIが「何を」置き換え、あなたは「何に」集中できるか。</div>
-            <p class="section-desc">
-              AIFが見ているのは、ツール導入ではなく
-              <strong>「人がやらなくていい作業を、どこまでAIに渡せるか」</strong>です。<br />
-              現場の業務を細かく分解し、AIが得意な部分から順番に自動化していきます。
-            </p>
-          </div>
-
-          <div class="problem-grid">
-            <div class="card">
-              <div class="card-header">
-                <span class="card-chip">Before</span>
-                <span class="card-title">現場で起きている “ムダな仕事”</span>
-              </div>
-              <ul class="problem-list">
-                <li>
-                  <span class="icon">×</span>
-                  <div>毎日似たような問い合わせメールなのに、毎回ゼロから文章を考えている</div>
-                </li>
-                <li>
-                  <span class="icon">×</span>
-                  <div>PDF・Excel・紙の情報を、ひたすら別システムへ転記している</div>
-                </li>
-                <li>
-                  <span class="icon">×</span>
-                  <div>報告書や議事録を書くために、会議時間以上の時間が溶けている</div>
-                </li>
-                <li>
-                  <span class="icon">×</span>
-                  <div>「この人しか分からない仕事」が増え続けて、属人化が進んでいる</div>
-                </li>
-                <li>
-                  <span class="icon">×</span>
-                  <div>AIツールを触ってみたものの、日常業務のどこに効かせればいいか分からない</div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <span class="card-chip">After</span>
-                <span class="card-title">AIFが提供する “自律するAIワーカー” の姿</span>
-              </div>
-              <ul class="solution-list">
-                <li>
-                  <span class="icon">✓</span>
-                  <div>問い合わせメールを自動で分類・要約し、返信案まで作成してくれる</div>
-                </li>
-                <li>
-                  <span class="icon">✓</span>
-                  <div>PDFやスプレッドシートから必要な項目だけを抽出し、一覧に整理してくれる</div>
-                </li>
-                <li>
-                  <span class="icon">✓</span>
-                  <div>会議音声から議事録とToDoを自動生成し、Slackやメールで共有してくれる</div>
-                </li>
-                <li>
-                  <span class="icon">✓</span>
-                  <div>社内ナレッジをまとめて、まずはAIに聞けば答えが返ってくる状態をつくる</div>
-                </li>
-                <li>
-                  <span class="icon">✓</span>
-                  <div>マクロやRPAでは難しかった“グレーな判断”を、生成AIが補完してくれる</div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- Services -->
-        <section id="services" class="reveal">
-          <div class="section-header">
-            <div class="section-eyebrow">Services</div>
-            <div class="section-title">AI業務自動化エージェントで、日常業務を丸ごとリプレイス。</div>
-            <p class="section-desc">
-              AIFは「AIモデルを作る会社」ではなく、<br />
-              <strong>既存のLLMを使って、御社専用のAIワーカー・チャットボット・自動化シナリオを構築する会社</strong>
-              です。現場で実際に動くところまで伴走します。
-            </p>
-          </div>
-
-          <div class="services-grid">
-            <div class="service-card">
-              <div class="service-tag">
-                <span>AI Worker</span>
-                <span style="font-size: 0.8rem; color: #16a34a;">事務・営業・CS向け</span>
-              </div>
-              <div class="service-title">自律AIワーカー構築</div>
-              <p class="service-desc">
-                メール対応・報告書作成・日次作業を代行する、御社専用AIワーカーを設計・構築します。
-              </p>
-              <ul class="service-list">
-                <li><span class="icon">▸</span><div>メール分類・要約・返信案の自動生成</div></li>
-                <li><span class="icon">▸</span><div>議事録・日報・週次レポートの自動生成</div></li>
-                <li><span class="icon">▸</span><div>スプレッドシート・各種SaaSとの自動連携</div></li>
-              </ul>
-              <div class="service-meta">
-                <div>
-                  <div>参考価格</div>
-                  <strong>月 30,000〜</strong>
-                </div>
-                <div class="pill-soft">1〜2週間でPoCまで構築</div>
-              </div>
-            </div>
-
-            <div class="service-card">
-              <div class="service-tag">
-                <span>Chatbot / RAG</span>
-                <span style="font-size: 0.8rem; color: #2563eb;">社内・顧客向け</span>
-              </div>
-              <div class="service-title">AIチャットボット & ナレッジ検索</div>
-              <p class="service-desc">
-                社内マニュアル・FAQ・顧客情報をまとめて、チャット1つで検索できる環境をつくります。
-              </p>
-              <ul class="service-list">
-                <li><span class="icon">▸</span><div>社内規程・手順書のRAG化（AI検索）</div></li>
-                <li><span class="icon">▸</span><div>顧客向けFAQボット（Web / LINE）</div></li>
-                <li><span class="icon">▸</span><div>問い合わせ履歴からの自動回答提案</div></li>
-              </ul>
-              <div class="service-meta">
-                <div>
-                  <div>参考価格</div>
-                  <strong>月 40,000〜</strong>
-                </div>
-                <div class="pill-soft">小さく始めて段階的に拡張</div>
-              </div>
-            </div>
-
-            <div class="service-card">
-              <div class="service-tag">
-                <span>Automation</span>
-                <span style="font-size: 0.8rem; color: #4f46e5;">Make / API連携</span>
-              </div>
-              <div class="service-title">業務自動化シナリオ構築</div>
-              <p class="service-desc">
-                Makeや各種APIを用いて、「人間が毎日やっている業務フロー」をそのまま自動化します。
-              </p>
-              <ul class="service-list">
-                <li><span class="icon">▸</span><div>メール → AI判定 → Slack承認 → システム登録</div></li>
-                <li><span class="icon">▸</span><div>PDF → AIで抽出 → スプレッドシート自動更新</div></li>
-                <li><span class="icon">▸</span><div>未返信リードへの自動フォローアップ</div></li>
-              </ul>
-              <div class="service-meta">
-                <div>
-                  <div>参考価格</div>
-                  <strong>月 50,000〜</strong>
-                </div>
-                <div class="pill-soft">シナリオテンプレで高速導入</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Capabilities: 全部できますカタログ -->
-        <section id="catalog" class="reveal">
-          <div class="section-header">
-            <div class="section-eyebrow">Capabilities</div>
-            <div class="section-title">AIFがAIで“代わりにできること”一覧。</div>
-            <p class="section-desc">
-              「こういうのも、ああいうのもできますか？」に先回りして、<br />
-              <strong>パソコン1台とAIFがいれば代替できる業務</strong>を、領域ごとに整理しました。
-            </p>
-          </div>
-
-          <div class="catalog-grid">
-            <div class="catalog-card">
-              <div class="catalog-title">① 事務・バックオフィス</div>
-              <div class="catalog-sub">日々の“裏方仕事”をAIワーカーに。</div>
-              <ul class="catalog-list">
-                <li>PDF・画像からのデータ抽出／スプレッドシート整形</li>
-                <li>見積書・請求書の自動作成／送付補助</li>
-                <li>入金チェック → 管理表更新 → アラート通知</li>
-                <li>日報・議事録・報告書の自動ドラフト生成</li>
-                <li>顧客台帳・案件リストの自動更新・名寄せ</li>
-              </ul>
-            </div>
-
-            <div class="catalog-card">
-              <div class="catalog-title">② 営業まわり</div>
-              <div class="catalog-sub">営業アシスタント1〜2名分をAIで。</div>
-              <ul class="catalog-list">
-                <li>問い合わせメールの分類・要約・返信案作成</li>
-                <li>リードの温度感スコアリング（A〜Cなど）</li>
-                <li>3日/7日/14日後のフォロー自動送信</li>
-                <li>営業日報の要約・次アクション提案</li>
-                <li>KPI集計・週次営業レポートの自動生成</li>
-              </ul>
-            </div>
-
-            <div class="catalog-card">
-              <div class="catalog-title">③ Web / チャット</div>
-              <div class="catalog-sub">“窓口”もAIに任せられるように。</div>
-              <ul class="catalog-list">
-                <li>サービスLP・簡易Webサイトの自動生成</li>
-                <li>よくある質問に答えるFAQチャットボット</li>
-                <li>条件を聞き出す見込み客ヒアリングボット</li>
-                <li>問い合わせ内容の自動整理 → 担当者割り振り</li>
-                <li>Webフォーム → Sheets/Slackへの自動連携</li>
-              </ul>
-            </div>
-
-            <div class="catalog-card">
-              <div class="catalog-title">④ 業種別カスタマイズ</div>
-              <div class="catalog-sub">業種ごとの“あるある業務”にも対応。</div>
-              <ul class="catalog-list">
-                <li>クリニック・薬局：初診案内・問診要約・予約前ヒアリング</li>
-                <li>建設：現場レポート・日報・見積補助・施主向け進捗共有</li>
-                <li>不動産：内見予約ボット・修繕受付・物件提案チャット</li>
-                <li>士業：PDFからの仕訳案生成・顧問先向け案内文</li>
-                <li>EC：注文管理・顧客対応Bot・商品説明文生成</li>
-              </ul>
-            </div>
-
-            <div class="catalog-card">
-              <div class="catalog-title">⑤ 経営・レポート</div>
-              <div class="catalog-sub">数字とレポート作業も、AIに任せる。</div>
-              <ul class="catalog-list">
-                <li>売上・工数・案件数などKPIの自動集計</li>
-                <li>週次・月次レポートの自動ドラフト生成</li>
-                <li>異常値検知 → Slack/メールでアラート</li>
-                <li>営業/広告の簡易分析レポート</li>
-                <li>会議用のサマリー資料作成</li>
-              </ul>
-            </div>
-
-            <div class="catalog-card">
-              <div class="catalog-title">⑥ 自動化プラットフォーム連携</div>
-              <div class="catalog-sub">“バラバラなツール”を1つの流れに。</div>
-              <ul class="catalog-list">
-                <li>Gmail / Slack / Google Workspace / Notionとの連携</li>
-                <li>Make/Zapierによるワークフロー構築</li>
-                <li>GASでの細かい自動処理（整形・変換など）</li>
-                <li>各種SaaS・APIとの連携フロー設計</li>
-                <li>既存システムを活かした“つなぎ込み”だけの導入も可</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- System flow: 全体の業務フロー -->
-        <section id="sysflow" class="reveal">
-          <div class="section-header">
-            <div class="section-eyebrow">Operation Flow</div>
-            <div class="section-title">AIFがつくる「全体の業務フロー」のイメージ。</div>
-            <p class="section-desc">
-              個別の自動化ではなく、<strong>会社の仕事全体がひとつの流れで動く状態</strong>を目指します。<br />
-              代表的なフローを、できるだけシンプルに図にしました。
-            </p>
-          </div>
-
-          <div class="sysflow-grid">
-            <div>
-              <ol class="sysflow-steps">
-                <li class="sysflow-step">
-                  <div class="sysflow-num">1</div>
+            <div class="flow-schema">
+              <div class="schema-step">
+                <div class="schema-label">INPUT</div>
+                <div class="schema-node">
+                  <div class="schema-icon app">M</div>
                   <div>
-                    <div class="sysflow-label">問い合わせ・メール対応の自動化</div>
-                    <div class="sysflow-note">
-                      メールやフォームの内容をAIが分類・要約し、テンプレではなく“文脈に合った返信案”を出します。
-                    </div>
+                    <div class="schema-text-main">メール・PDF・フォーム</div>
+                    <div class="schema-text-sub">Gmail / PDF / Webフォーム</div>
                   </div>
-                </li>
-                <li class="sysflow-step">
-                  <div class="sysflow-num">2</div>
+                </div>
+              </div>
+
+              <div class="schema-arrow"></div>
+
+              <div class="schema-step">
+                <div class="schema-label">AI WORKER</div>
+                <div class="schema-node">
+                  <div class="schema-icon ai">AI</div>
                   <div>
-                    <div class="sysflow-label">Web / チャットからの情報収集</div>
-                    <div class="sysflow-note">
-                      Webサイトやチャットボットから集まった情報を、自動でデータベース化。後続の業務にそのまま流します。
-                    </div>
+                    <div class="schema-text-main">要約・分類・抽出</div>
+                    <div class="schema-text-sub">文章理解・ルール判定</div>
                   </div>
-                </li>
-                <li class="sysflow-step">
-                  <div class="sysflow-num">3</div>
+                </div>
+              </div>
+
+              <div class="schema-arrow"></div>
+
+              <div class="schema-step">
+                <div class="schema-label">AUTOMATION</div>
+                <div class="schema-node">
+                  <div class="schema-icon auto">A</div>
                   <div>
-                    <div class="sysflow-label">現場・会議の記録とタスク化</div>
-                    <div class="sysflow-note">
-                      会議音声や現場レポートから要点とタスクを抽出し、SlackやToDoリストに自動登録します。
-                    </div>
+                    <div class="schema-text-main">台帳更新・通知・フォロー</div>
+                    <div class="schema-text-sub">Sheets / Slack / CRM</div>
                   </div>
-                </li>
-                <li class="sysflow-step">
-                  <div class="sysflow-num">4</div>
+                </div>
+                <div class="schema-node">
+                  <div class="schema-icon human">H</div>
                   <div>
-                    <div class="sysflow-label">書類・PDFからのデータ抽出と帳票作成</div>
-                    <div class="sysflow-note">
-                      請求書・見積書・契約書などから必要情報を取り出し、管理表や帳票を自動で更新します。
-                    </div>
+                    <div class="schema-text-main">人が見るのは要点だけ</div>
+                    <div class="schema-text-sub">承認・判断・例外対応</div>
                   </div>
-                </li>
-                <li class="sysflow-step">
-                  <div class="sysflow-num">5</div>
-                  <div>
-                    <div class="sysflow-label">週次・月次レポートの自動生成</div>
-                    <div class="sysflow-note">
-                      集まったデータをもとにKPIを集計し、「今どんな状態か」をひと目で分かるレポートにします。
-                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右：KPI -->
+          <div class="board-card">
+            <div class="board-header">
+              <div>
+                <div class="board-title-main">導入後のイメージ指標</div>
+                <div class="board-caption">PoCでよく追うKPIの一例</div>
+              </div>
+            </div>
+            <div class="board-kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">削減工数 / 月</div>
+                <div class="kpi-value-row">
+                  <div class="kpi-value">40〜80h</div>
+                  <div class="kpi-trend"><span>▲</span><span>削減</span></div>
+                </div>
+                <div class="kpi-caption">メール・請求・日報・フォローを組み合わせた場合の目安。</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">PoC継続率</div>
+                <div class="kpi-value-row">
+                  <div class="kpi-value">92%</div>
+                  <div class="kpi-trend" style="background:#fee2e2;color:#b91c1c;">
+                    <span>◎</span><span>継続意向</span>
                   </div>
-                </li>
-              </ol>
+                </div>
+                <div class="kpi-caption">「効果が出たので本番運用したい」と回答いただく割合のイメージ。</div>
+              </div>
             </div>
-
-            <div class="sysflow-map">
-              <div style="font-size: 0.88rem; font-weight: 600; color: #0f172a; margin-bottom: 6px;">
-                全体フローのイメージ
-              </div>
-              <div class="sysflow-row">
-                <span class="sysflow-chip">① 問い合わせ / メール</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">AIで分類・要約</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">Slack承認</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">自動返信 / DB登録</span>
-              </div>
-              <div class="sysflow-row">
-                <span class="sysflow-chip">② Web / チャット</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">ヒアリング＆入力補助</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">シート/CRMへ保存</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">KPIに反映</span>
-              </div>
-              <div class="sysflow-row">
-                <span class="sysflow-chip">③ 現場・会議</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">AI議事録・要約</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">タスク抽出</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">Slack / ToDo共有</span>
-              </div>
-              <div class="sysflow-row">
-                <span class="sysflow-chip">④ PDF / 書類</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">AI抽出</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">管理表更新</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">請求・見積に反映</span>
-              </div>
-              <div class="sysflow-row">
-                <span class="sysflow-chip">⑤ 集計・レポート</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">KPI自動集計</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">週次・月次レポート</span>
-                <span class="sysflow-arrow">→</span>
-                <span class="sysflow-chip">経営判断に活用</span>
-              </div>
-              <p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">
-                ※ 実際には、御社のツール・フローに合わせてこの図をカスタマイズしていきます。
-              </p>
+            <div class="board-footnote">
+              <span>※数値はあくまでイメージです。実際は業務範囲により変動します。</span>
+              <span>AIワーカー数：3〜5体 / 1社（例）</span>
             </div>
           </div>
-        </section>
-
-        <!-- More services (accordion) -->
-        <section id="more-services" class="reveal">
-          <div class="section-header">
-            <div class="section-eyebrow">More Solutions</div>
-            <div class="section-title">その他、こんなAIもつくれます。</div>
-            <p class="section-desc">
-              下記は一例です。実際には、既存の業務フローに合わせてカスタマイズして実装します。
-            </p>
-          </div>
-
-          <div class="accordion">
-            <div class="accordion-item">
-              <button class="accordion-header">
-                <span>議事録AI・レポート自動生成</span>
-                <span class="accordion-icon">＋</span>
-              </button>
-              <div class="accordion-content">
-                <ul>
-                  <li>会議音声から議事録とToDoを自動生成</li>
-                  <li>営業日報・週次レポートの自動ドラフト生成</li>
-                  <li>KPIダッシュボードの要約テキスト生成</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button class="accordion-header">
-                <span>PDF・Excel・画像からのデータ抽出</span>
-                <span class="accordion-icon">＋</span>
-              </button>
-              <div class="accordion-content">
-                <ul>
-                  <li>見積書・請求書PDFから金額・期日の自動抽出</li>
-                  <li>紙書類・スキャン画像からスプレッドシートへの転記</li>
-                  <li>複数ファイルの一括読み込み → 一覧表の自動生成</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button class="accordion-header">
-                <span>予約受付・問い合わせ・カスタマーサポート</span>
-                <span class="accordion-icon">＋</span>
-              </button>
-              <div class="accordion-content">
-                <ul>
-                  <li>LINE / Webフォームからの予約受付AI</li>
-                  <li>問い合わせメールの分類・返信案生成</li>
-                  <li>よくある質問への自動回答ボット（FAQ + RAG）</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button class="accordion-header">
-                <span>採用・人事まわりのAIアシスタント</span>
-                <span class="accordion-icon">＋</span>
-              </button>
-              <div class="accordion-content">
-                <ul>
-                  <li>応募メール・履歴書の要点自動サマリ</li>
-                  <li>一次スクリーニングの基準チェック補助</li>
-                  <li>候補者への定型連絡の自動作成</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button class="accordion-header">
-                <span>マーケティング・コンテンツ生成</span>
-                <span class="accordion-icon">＋</span>
-              </button>
-              <div class="accordion-content">
-                <ul>
-                  <li>ブログ記事・ニュースレターのドラフト生成</li>
-                  <li>SNS投稿案・広告コピーの大量生成</li>
-                  <li>既存LPの改善案・ABテスト案の提案</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Implementation Flow -->
-        <section id="flow" class="reveal">
-          <div class="section-header">
-            <div class="section-eyebrow">Implementation Flow</div>
-            <div class="section-title">PoCから本番運用まで、“最短距離”だけを通る。</div>
-            <p class="section-desc">
-              AIFは机上のコンサルではなく、<strong>「明日から動く仕組み」</strong>をつくる実装パートナーです。<br />
-              まずは小さなPoCで効果を見てから、範囲を広げていきます。
-            </p>
-          </div>
-
-          <div class="flow-grid">
-            <div>
-              <ol class="flow-steps">
-                <li class="flow-step">
-                  <div class="flow-step-num">1</div>
-                  <div>
-                    <div class="flow-step-title">現状ヒアリング（1〜1.5時間）</div>
-                    <div class="flow-note">業務フロー・使用ツール・ボトルネックを伺い、AIが効く箇所を一緒に洗い出します。</div>
-                  </div>
-                </li>
-                <li class="flow-step">
-                  <div class="flow-step-num">2</div>
-                  <div>
-                    <div class="flow-step-title">AI化ポイントの選定 & PoC設計</div>
-                    <div class="flow-note">「1〜2週間で効果が見えるポイント」を優先して、最初のAIワーカー / シナリオを決めます。</div>
-                  </div>
-                </li>
-                <li class="flow-step">
-                  <div class="flow-step-num">3</div>
-                  <div>
-                    <div class="flow-step-title">PoC構築（1〜2週間）</div>
-                    <div class="flow-note">最小構成で実際に動かし、削減時間・工数を数値として測定します。</div>
-                  </div>
-                </li>
-                <li class="flow-step">
-                  <div class="flow-step-num">4</div>
-                  <div>
-                    <div class="flow-step-title">本番運用 & 横展開</div>
-                    <div class="flow-note">効果が出た箇所を標準フローに組み込み、他部署・他業務へ横展開していきます。</div>
-                  </div>
-                </li>
-              </ol>
-              <p class="flow-note">
-                ※ すべてオンライン完結。1人事業〜中小企業まで、代表・現場担当の方と直接やり取りしながら進めます。
-              </p>
-            </div>
-
-            <div class="flow-metrics">
-              <div class="metric-block">
-                <small>削減できる可能性がある作業時間</small>
-                <strong>30〜70<span>%</span></strong>
-                <div class="flow-note">（メール・事務・営業補助業務の合計）</div>
-              </div>
-              <div class="metric-block">
-                <small>平均構築期間</small>
-                <strong>2〜4<span>週間</span></strong>
-                <div class="flow-note">小さなPoCから段階的に拡張</div>
-              </div>
-              <div class="metric-block">
-                <small>必要な社内リソース</small>
-                <strong>担当者<span> 1名</span></strong>
-                <div class="flow-note">専任チームやエンジニアは不要です</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Pricing -->
-        <section id="pricing" class="reveal">
-          <div class="section-header">
-            <div class="section-eyebrow">Pricing</div>
-            <div class="section-title">「AIコンサル費」ではなく、「業務削減の投資」として。</div>
-            <p class="section-desc">
-              AIFの料金は、AIモデル開発ではなく<br />
-              <strong>「既存の業務をどれだけ削れるか」</strong>をベースに決めています。<br />
-              小さなPoCから始め、費用対効果を確認しながらスケールします。
-            </p>
-          </div>
-
-          <div class="pricing-grid">
-            <div class="pricing-card">
-              <div class="pricing-title">PoCプラン（1業務 / 1エージェント）</div>
-              <div class="pricing-price">¥50,000〜<span> / 2週間</span></div>
-              <div class="pricing-note">
-                まずは1つの業務に絞って、「AIワーカーがどこまで代わりに動けるか」を検証します。
-              </div>
-              <ul class="pricing-list">
-                <li><span class="icon">★</span><div>対象業務の分解・AI適用範囲の設計</div></li>
-                <li><span class="icon">★</span><div>AIワーカー / チャットボット / 自動化シナリオの構築</div></li>
-                <li><span class="icon">★</span><div>テスト・調整・簡易マニュアルの提供</div></li>
-              </ul>
-            </div>
-            <div>
-              <p class="pricing-side-note">
-                2業務以上・部署横断・全社展開の場合は、<br />
-                削減見込み時間とご予算を伺った上で、柔軟に設計します。
-              </p>
-              <div class="chip-inline">
-                <span>✔</span>「まずは1つの業務だけAI化してみたい」というご相談も歓迎です。
-              </div>
-              <div class="chip-inline" style="margin-left: 4px;">
-                <span>✔</span> 1人事業・フリーランス向けのライトプランもご用意できます。
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="reveal">
-          <div class="section-header">
-            <div class="section-eyebrow">Contact</div>
-            <div class="section-title">まだ「AIをちゃんと使い切れていない」と感じるなら。</div>
-          </div>
-
-          <div class="contact-card">
-            <div class="contact-main">
-              <p>
-                「うちの業務はAIでどこまで自動化できるのか？」<br />
-                そんな疑問を持ったタイミングが、AIFへのご相談のタイミングです。
-              </p>
-              <p style="margin-top: 6px;">
-                具体的なツール名が分からなくても構いません。<br />
-                まずは日々の業務の愚痴から、聞かせてください。
-              </p>
-            </div>
-            <div>
-              <a class="mailto-link" href="mailto:info@example.com?subject=%5BAIF%E3%81%AB%E7%9B%B4%E6%8E%A5%E7%99%BB%E9%8C%B2%5D%20AI%E5%B0%8E%E5%85%A5%E3%81%AE%E7%9B%B8%E8%AB%87">
-                メールで相談する
-                <span>→</span>
-              </a>
-              <p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">
-                ※ info@example.com を、あなたのメールアドレスに変更してください。
-              </p>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <footer>
-      <div class="max-w footer-inner">
-        <div class="footer-tagline">
-          日本から、<span>未来を照らす。</span> AIF Studio
         </div>
-        <div>© <span id="year"></span> AIF Studio. All rights reserved.</div>
       </div>
-    </footer>
-  </div>
+    </section>
 
-  <script>
-    // スムーススクロール
-    function scrollToSection(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      window.scrollTo({
-        top: el.getBoundingClientRect().top + window.pageYOffset - 80,
-        behavior: "smooth",
-      });
-    }
+    <!-- VISION -->
+    <section id="vision" class="vision">
+      <div class="container">
+        <div class="section-eyebrow">OUR VISION</div>
+        <h2 class="section-title">人がすべきでない仕事をゼロにする。</h2>
+        <p class="section-highlight">
+          「メール・転記・請求処理・日報」などの”作業”をAIワーカーに任せ、人は価値の高い仕事だけに集中できる状態をつくります。
+        </p>
+        <div class="vision-layout">
+          <div class="vision-box">
+            <div class="vision-title">なぜ今、AI業務自動化なのか</div>
+            <ul class="vision-list">
+              <li>人手不足なのに、毎日同じような定型業務が増え続けている。</li>
+              <li>現場は忙しく、改善プロジェクトを立ち上げる余白がない。</li>
+            </ul>
+          </div>
+          <div class="vision-box">
+            <div class="vision-title">AIF STUDIO が担う役割</div>
+            <ul class="vision-list">
+              <li>御社のチームの一員として、AIワーカーと自動化フローを設計・運用。</li>
+              <li>PoCで成果を可視化し、「続ける価値があるか」を一緒に判断します。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    // タイピング：1回だけ打ち切り
-    const typingEl = document.getElementById("typing");
-    const typingText = "AIが、御社の“裏方仕事”をまるごと引き受けます。";
-    let charIndex = 0;
+    <!-- LAYERS -->
+    <section id="layers">
+      <div class="container">
+        <div class="section-eyebrow">LAYERED APPROACH</div>
+        <h2 class="section-title">目標・プロジェクト・タスクの3レイヤーで考える。</h2>
+        <p class="section-highlight">
+          いきなり全社最適を狙うのではなく、「目標」「案件」「日々のタスク」に分けて、どこから自動化するとインパクトが大きいかを整理します。
+        </p>
+        <div class="layers-layout">
+          <div class="layer-circle">
+            <div class="layer-ring r1"></div>
+            <div class="layer-ring r2"></div>
+            <div class="layer-ring r3"></div>
+            <div class="layer-center">
+              <div class="layer-center-title">AIF WORK OS</div>
+              <div>AI × Automation × Consulting</div>
+            </div>
+            <div class="layer-label goal">
+              <span class="layer-label-dot"></span>Goal Layer 目標
+            </div>
+            <div class="layer-label project">
+              <span class="layer-label-dot"></span>Project Layer 案件・部門
+            </div>
+            <div class="layer-label task">
+              <span class="layer-label-dot"></span>Task Layer 日々の業務
+            </div>
+          </div>
+          <div class="layers-text-card">
+            <strong>レイヤーごとにAIワーカーを配置していく。</strong>
+            <ul class="layers-list">
+              <li><b>Goal：</b> 経営・部門のKPIを自動集計し、レポートやダッシュボードを自動生成。</li>
+              <li><b>Project：</b> 案件ごとの問い合わせ・見積・タスク進捗をAIが整理。</li>
+              <li><b>Task：</b> メール返信・PDF転記・日報・議事録など、最も時間を使っている定型業務をAIワーカーに任せる。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    function typeOnce() {
-      if (!typingEl) return;
-      if (charIndex <= typingText.length) {
-        typingEl.textContent = typingText.slice(0, charIndex);
-        charIndex++;
-        setTimeout(typeOnce, 40);
-      }
-    }
+    <!-- AUTOMATION -->
+    <section id="automation">
+      <div class="container">
+        <div class="section-eyebrow">WHAT WE CAN AUTOMATE</div>
+        <h2 class="section-title">AIF STUDIO が引き受けられる業務例。</h2>
+        <p class="section-highlight">
+          「ここまで任せていいの？」と思ってもらうために、あえて広めに書いています。実案件ではこの中から”今一番効くところ”を一緒に選びます。
+        </p>
+        <div class="automation-grid">
+          <div class="automation-card">
+            <div class="automation-title">メール関連</div>
+            <ul class="automation-list">
+              <li>問い合わせ・資料請求の一次返信</li>
+              <li>営業メールの要約・分類・ステータス更新</li>
+            </ul>
+            <div class="automation-tag-row">
+              <span class="automation-tag">Gmail</span>
+              <span class="automation-tag">Outlook</span>
+            </div>
+          </div>
+          <div class="automation-card">
+            <div class="automation-title">見積・請求・支払処理</div>
+            <ul class="automation-list">
+              <li>PDF請求書からのデータ抽出</li>
+              <li>スプレッドシートへの自動転記</li>
+            </ul>
+            <div class="automation-tag-row">
+              <span class="automation-tag">PDF抽出</span>
+              <span class="automation-tag">会計連携（相談）</span>
+            </div>
+          </div>
+          <div class="automation-card">
+            <div class="automation-title">営業・顧客フォロー</div>
+            <ul class="automation-list">
+              <li>リードのステータス管理</li>
+              <li>フォロータイミングの自動検知＆送信</li>
+            </ul>
+            <div class="automation-tag-row">
+              <span class="automation-tag">CRM連携（相談）</span>
+              <span class="automation-tag">リマインド</span>
+            </div>
+          </div>
+          <div class="automation-card">
+            <div class="automation-title">日報・議事録・ナレッジ</div>
+            <ul class="automation-list">
+              <li>Slackや録音データから議事録生成</li>
+              <li>日報テンプレへの自動整形</li>
+            </ul>
+            <div class="automation-tag-row">
+              <span class="automation-tag">Slack</span>
+              <span class="automation-tag">Notion / Drive</span>
+            </div>
+          </div>
+          <div class="automation-card">
+            <div class="automation-title">社内Bot・問い合わせ対応</div>
+            <ul class="automation-list">
+              <li>社内規程・マニュアルへのQAボット</li>
+              <li>よくある問い合わせの自動回答</li>
+            </ul>
+            <div class="automation-tag-row">
+              <span class="automation-tag">RAG</span>
+              <span class="automation-tag">LINE / Webチャット</span>
+            </div>
+          </div>
+          <div class="automation-card">
+            <div class="automation-title">電話業務の自動化（相談）</div>
+            <ul class="automation-list">
+              <li>一次受付・ヒアリングの自動化</li>
+              <li>要約のSlack通知・シート記録</li>
+            </ul>
+            <div class="automation-tag-row">
+              <span class="automation-tag">音声認識</span>
+              <span class="automation-tag">AIコール</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    // メトリクス数字アニメーション（1回だけ）
-    function animateValue(el, target, duration) {
-      if (!el) return;
-      const start = 0;
-      const startTime = performance.now();
+    <!-- FLOWS -->
+    <section id="flows">
+      <div class="container">
+        <div class="section-eyebrow">AUTOMATION FLOW EXAMPLES</div>
+        <h2 class="section-title">よくあるフロー例 3本。</h2>
+        <p class="section-highlight">
+          「何がどこを通って、どこに記録されるか」をざっくり掴めるレベルで載せています。実際には御社の業務に合わせてカスタマイズします。
+        </p>
+        <div class="flows-grid">
+          <div class="flow-card">
+            <div class="flow-label">Flow 01</div>
+            <div class="flow-name">問い合わせメール → AI → Slack → シート記録</div>
+            <div class="flow-row">
+              <span class="flow-pill">Gmail</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">AI要約＆分類</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">Slack通知</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">Sheets記録</span>
+            </div>
+            <div class="flow-foot">担当者は「要点だけ」をSlackで確認し、必要なら追記します。</div>
+          </div>
+          <div class="flow-card">
+            <div class="flow-label">Flow 02</div>
+            <div class="flow-name">PDF請求書 → AI抽出 → 支払管理台帳更新</div>
+            <div class="flow-row">
+              <span class="flow-pill">PDF請求書</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">AI項目抽出</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">Sheets行追加</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">Slackに完了通知</span>
+            </div>
+            <div class="flow-foot">手入力ミスを減らしつつ、支払漏れのチェックも自動化します。</div>
+          </div>
+          <div class="flow-card">
+            <div class="flow-label">Flow 03</div>
+            <div class="flow-name">リードリスト → 自動フォロー → ステータス更新</div>
+            <div class="flow-row">
+              <span class="flow-pill">Leadsシート</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">フォロー対象を抽出</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">AIでメール文生成</span><span class="flow-arrow">→</span>
+              <span class="flow-pill">送信＆ステータス更新</span>
+            </div>
+            <div class="flow-foot">「誰に連絡したか／していないか」が常に最新の状態になります。</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      function frame(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const value = Math.floor(start + (target - start) * progress);
-        el.textContent = value.toLocaleString("ja-JP");
-        if (progress < 1) requestAnimationFrame(frame);
-      }
+    <!-- IMPLEMENTATION -->
+    <section id="implementation">
+      <div class="container">
+        <div class="section-eyebrow">IMPLEMENTATION FLOW</div>
+        <h2 class="section-title">4ステップで、小さく始めて大きく育てる。</h2>
+        <p class="section-highlight">
+          まずは2〜3業務に絞ったPoCからスタートし、成果が出たら横展開していく進め方を基本としています。
+        </p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">Step 01</div>
+            <div class="step-title">現状ヒアリング</div>
+            <p>業務フロー・ツール・権限・データの流れを、ホワイトボード感覚で一緒に整理します。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">Step 02</div>
+            <div class="step-title">PoC設計・実装</div>
+            <p>対象業務・指標・期間を決め、AIワーカーと自動化フローを1〜2週間で構築します。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">Step 03</div>
+            <div class="step-title">効果測定・微調整</div>
+            <p>削減時間・ミス削減・現場の声をもとに、フローの改善とKPIの確認を行います。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">Step 04</div>
+            <div class="step-title">本番運用・横展開</div>
+            <p>運用ルールをドキュメント化し、他部署・他業務への横展開を計画していきます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      requestAnimationFrame(frame);
-    }
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-eyebrow">PRICING &amp; POC</div>
+        <h2 class="section-title">PoCから本番運用まで、段階的に。</h2>
+        <p class="section-highlight">
+          正式なお見積りは業務範囲とシナリオ数に応じて個別にご提示します。ここでは「だいたいどのくらいか」を掴むための目安です。
+        </p>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-badge">まずはここから</div>
+            <div class="pricing-name">ライトPoCプラン</div>
+            <div class="pricing-price">25〜35万円</div>
+            <div class="pricing-note">対象業務：2〜3本 / 期間：1ヶ月目安</div>
+            <ul class="pricing-list">
+              <li>現状ヒアリング・業務整理</li>
+              <li>AIワーカー・自動化フローの設計＆実装</li>
+              <li>簡易レポート（削減工数・継続意向）</li>
+            </ul>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-badge">おすすめ</div>
+            <div class="pricing-name">スタンダードPoCプラン</div>
+            <div class="pricing-price">40〜60万円</div>
+            <div class="pricing-note">対象業務：3〜5本 / 期間：1〜2ヶ月目安</div>
+            <ul class="pricing-list">
+              <li>複数部署・複数業務をまとめて設計</li>
+              <li>効果測定ダッシュボードの作成</li>
+              <li>本番運用への移行サポート</li>
+            </ul>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-badge">エンタープライズ</div>
+            <div class="pricing-name">カスタムプラン</div>
+            <div class="pricing-price">要相談</div>
+            <div class="pricing-note">全社横断・既存システム連携を含む場合</div>
+            <ul class="pricing-list">
+              <li>社内システム／データベースとの連携</li>
+              <li>セキュリティ要件に合わせた設計</li>
+              <li>社内向けトレーニング・ガイド整備</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    // Scroll reveal
-    const revealEls = document.querySelectorAll(".reveal");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-title">よくあるご質問。</h2>
+        <p class="section-highlight">
+          権限・セキュリティ・導入までの流れなど、最初に聞かれることをまとめています。
+        </p>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-q-label">どのような権限を渡す必要がありますか？</span>
+              <span class="faq-toggle">＋</span>
+            </div>
+            <div class="faq-answer">
+              まずはPoC範囲に必要な最低限の権限のみをお預かりします。
+              例：テスト用Gmailラベルへのアクセス、特定スプレッドシートの編集権限、Slackの専用チャンネルなど。
+              権限設計は事前にすり合わせたうえで進めます。
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-q-label">データはどこに保存されますか？</span>
+              <span class="faq-toggle">＋</span>
+            </div>
+            <div class="faq-answer">
+              基本的には御社の環境（Gmail / Google Workspace / Slack / Notion / Drive 等）内にデータを保存します。
+              AIF STUDIO側で長期保存する必要があるデータについては、契約時に範囲と期間を明確に定めます。
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-q-label">社内の誰がこの資料を見るべきですか？</span>
+              <span class="faq-toggle">＋</span>
+            </div>
+            <div class="faq-answer">
+              経営者・役員の方に加え、実際にメール対応や請求処理を行っている現場メンバーの方にも見ていただくケースが多いです。
+              「ここだけでも楽になったらいいのに」という声が多いほど、PoCの精度が上がります。
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-q-label">PoCのあと、そのまま本番運用に移行できますか？</span>
+              <span class="faq-toggle">＋</span>
+            </div>
+            <div class="faq-answer">
+              はい。PoCで作成したAIワーカーと自動化フローをベースに、
+              運用ルール・権限・ログの残し方などを整えて本番運用に移行します。
+              その際の追加費用や体制は、あらかじめご相談のうえ決めさせていただきます。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    // 折り畳み（アコーディオン）
-    document.querySelectorAll(".accordion-header").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const item = btn.parentElement;
-        const content = item.querySelector(".accordion-content");
-        const isOpen = item.classList.toggle("open");
-        if (isOpen) {
-          content.style.maxHeight = content.scrollHeight + "px";
-        } else {
-          content.style.maxHeight = "0";
-        }
-      });
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-eyebrow">CONTACT</div>
+        <h2 class="section-title">まずは、業務の「愚痴」から聞かせてください。</h2>
+        <p class="section-highlight">
+          まだ導入するか決めていない段階でも問題ありません。「ここが大変」「ここがモヤモヤする」という話をざっくばらんに伺ったうえで、
+          AIと自動化でどこまで解決できそうかを一緒に検討します。
+        </p>
+        <div class="contact-card">
+          <div>
+            <strong>こんなテーマでお話できれば嬉しいです。</strong>
+            <ul class="vision-list">
+              <li>毎日・毎週やっている「本当はやりたくない仕事」は何か。</li>
+              <li>現場メンバーが一番ストレスに感じているポイントはどこか。</li>
+              <li>もしAIワーカーが1人いたら、どんな仕事を任せたいか。</li>
+            </ul>
+            <p class="contact-note">
+              下のボタンを押すと、御社のメールソフトが立ち上がります。  
+              件名と簡単な内容だけ送っていただければ大丈夫です。
+            </p>
+          </div>
+          <div class="contact-fields">
+            <div class="field">
+              <label class="field-label">会社名・部署名（メモ用・送信はメール側でOK）</label>
+              <input class="field-input" type="text" placeholder="例）○○株式会社　バックオフィス部" />
+            </div>
+            <div class="field">
+              <label class="field-label">お名前（メモ用）</label>
+              <input class="field-input" type="text" placeholder="例）山田 太郎" />
+            </div>
+            <div class="field">
+              <label class="field-label">話したいことのメモ</label>
+              <textarea class="field-input" rows="3" placeholder="例）問い合わせメール・請求処理・日報作成に時間を取られており、どこから手を付けるべきか相談したいです。"></textarea>
+            </div>
+
+            <!-- ここが aifstudio.hal@gmail.com に飛ぶ本番ボタン -->
+            <a
+              href="mailto:aifstudio.hal@gmail.com?subject=AI業務自動化の相談&body=【会社名／部署名】%0D%0A【お名前】%0D%0A【ご相談内容】%0D%0A"
+              class="btn-primary"
+              style="width:max-content;margin-top:4px; text-decoration:none; display:inline-flex;align-items:center;"
+            >
+              メールで相談する（aifstudio.hal@gmail.com 宛）
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> AIF STUDIO. All rights reserved.</div>
+      <div class="footer-links">
+        <span>AI Automation &amp; Future Studio</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // NAV scroll
+  const nav = document.getElementById("nav");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 10) nav.classList.add("nav-scrolled");
+    else nav.classList.remove("nav-scrolled");
+  });
+
+  // NAV mobile
+  const navToggle = document.getElementById("nav-toggle");
+  const navMobile = document.getElementById("nav-mobile");
+  navToggle.addEventListener("click", () => {
+    const isOpen = navMobile.style.display === "block";
+    navMobile.style.display = isOpen ? "none" : "block";
+  });
+  navMobile.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => { navMobile.style.display = "none"; });
+  });
+
+  // FAQ toggle
+  document.querySelectorAll("#faq-list .faq-item").forEach(item => {
+    item.querySelector(".faq-question").addEventListener("click", () => {
+      item.classList.toggle("open");
     });
+  });
 
-    // 年表示＋初期アニメ起動
-    window.addEventListener("load", () => {
-      const yearEl = document.getElementById("year");
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      typeOnce();
-
-      const hoursEl = document.getElementById("metric-hours");
-      const costEl = document.getElementById("metric-cost");
-      if (hoursEl && costEl) {
-        animateValue(hoursEl, 6, 1200);       // 6時間削減イメージ
-        animateValue(costEl, 220000, 1500);   // 22万円削減イメージ
-      }
-    });
-  </script>
+  // year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
